@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>上面发电，下面养鱼 —— 广东海上的"一海两赚"</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{
+  --ink:#0d3a5c; --ink2:#3a6483; --mute:#7d9db5;
+  --accent:#F5A623; --accent-d:#B8770A; --accent-l:#FFF3D6;
+  --sea:#1E88C8; --sea-d:#13608F; --sea-l:#E6F3FB; --sea-ll:#F2F9FD;
+  --panel:#ffffff; --line:#CFE4F2; --warn:#E0703A; --warn-l:#FFF4EC;
+  /* 全篇统一的版心宽度：手机占满，桌面端统一收到 720px，避免一段宽一段窄 */
+  --cw:560px;
+}
+@media (min-width:820px){ :root{ --cw:720px } }
+@media (min-width:1200px){ :root{ --cw:860px } }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--sea-ll);color:var(--ink);-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+.wrap{max-width:var(--cw);margin:0 auto;padding:0 22px}
+.src{font-size:11px;color:#8AA8C0;line-height:1.5}
+.src.on-dark{color:rgba(255,255,255,.7)}
+
+/* ═══════ 封面 ═══════ */
+#cover{position:relative;height:100vh;overflow:hidden;background:#1E88C8}
+#cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,58,98,.60) 0%,rgba(9,58,98,.16) 45%,rgba(9,58,98,.86) 100%)}
+#cover .txt{position:absolute;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:var(--cw);padding:0 26px 78px;color:#fff}
+#cover .kicker{font-size:12px;letter-spacing:.22em;color:#FFD98A}
+#cover h1{font-size:34px;line-height:1.22;margin-top:10px;font-weight:700}
+#cover .sub{font-size:15px;line-height:1.6;margin-top:14px;color:rgba(255,255,255,.86)}
+#cover .how{margin-top:22px;padding:11px 13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:11px;font-size:12.5px;line-height:1.65;color:rgba(255,255,255,.88);display:flex;gap:9px;align-items:center}
+#cover .go{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);color:rgba(255,255,255,.8);font-size:12px;letter-spacing:.2em;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,7px)}}
+
+/* ═══════ 通用屏 ═══════ */
+.screen{padding:60px 0 52px;background:var(--sea-ll)}
+.screen.dark{background:var(--sea-ll);color:var(--ink)}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--accent-d);font-weight:600}
+.screen.dark .eyebrow{color:var(--sea-d)}
+.screen h2{font-size:25px;line-height:1.32;margin-top:9px;font-weight:700}
+.lede{font-size:15px;line-height:1.8;color:var(--ink2);margin-top:16px}
+.screen.dark .lede{color:var(--ink2)}
+.lede b{color:var(--sea-d);font-weight:600}
+
+figure{margin-top:20px;border-radius:14px;overflow:hidden;background:#D5E9F6}
+figure img{width:100%;height:auto}
+figcaption{padding:9px 14px 11px;background:#fff;font-size:12px;line-height:1.55;color:var(--mute)}
+figure.on-dark figcaption{background:#fff;color:var(--mute)}
+
+/* ═══════ 展开按钮：全篇统一的交互入口 ═══════ */
+.spot{
+  position:relative;display:inline-flex;align-items:center;gap:6px;vertical-align:middle;
+  margin:0 3px;padding:3px 11px 3px 4px;border:0;border-radius:999px;
+  background:#fff;color:var(--sea-d);box-shadow:0 1px 6px rgba(30,136,200,.18);
+  font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.02em;cursor:pointer;
+  transition:background .25s ease,color .25s ease;
+}
+.spot::before{
+  content:"+";flex:0 0 auto;width:19px;height:19px;border-radius:50%;
+  background:var(--sea);color:#fff;font-size:14px;font-weight:700;line-height:19px;text-align:center;
+  transition:transform .35s cubic-bezier(.3,1.4,.5,1),background .25s ease,color .25s ease;
+}
+.spot::after{
+  content:"";position:absolute;left:4px;top:50%;width:19px;height:19px;margin-top:-9.5px;border-radius:50%;
+  box-shadow:0 0 0 0 rgba(30,136,200,.5);animation:ring 2.4s ease-out infinite;pointer-events:none;
+}
+.spot:hover{background:var(--sea-l)}
+.spot[aria-expanded="true"]{background:var(--sea);color:#fff}
+.spot[aria-expanded="true"]::before{content:"−";background:#fff;color:var(--sea);transform:rotate(180deg)}
+.spot[aria-expanded="true"]::after{animation:none;box-shadow:none}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(30,136,200,.5)}70%{box-shadow:0 0 0 9px rgba(30,136,200,0)}100%{box-shadow:0 0 0 0 rgba(30,136,200,0)}}
+.spot.block{display:flex;width:fit-content;margin:12px 0 0}
+.screen.dark .spot{background:#fff;color:var(--sea-d)}
+.screen.dark .spot[aria-expanded="true"]{background:var(--sea);color:#fff}
+
+/* 图上定位按钮 */
+.fig{position:relative;margin-top:20px;border-radius:14px;overflow:hidden;background:#D5E9F6}
+.fig img{width:100%;height:auto}
+.fig figcaption{padding:9px 14px 11px;background:#fff;font-size:12px;line-height:1.55;color:var(--mute)}
+.screen.dark .fig figcaption{background:#fff;color:var(--mute)}
+.pin{
+  position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;padding:0;border:0;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:15px;font-weight:700;line-height:1;cursor:pointer;
+  box-shadow:0 2px 10px rgba(9,58,98,.38);transition:transform .3s cubic-bezier(.3,1.5,.5,1),background .25s ease;z-index:3;
+}
+.pin::before{content:"+"}
+.pin[aria-expanded="true"]{background:#fff;color:var(--sea);transform:rotate(180deg)}
+.pin[aria-expanded="true"]::before{content:"−"}
+.pin::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 0 rgba(255,255,255,.75);animation:pinRing 2.2s ease-out infinite;pointer-events:none}
+.pin[aria-expanded="true"]::after{animation:none;box-shadow:none}
+@keyframes pinRing{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%{box-shadow:0 0 0 11px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.pin span{position:absolute;left:32px;top:50%;transform:translateY(-50%);white-space:nowrap;
+  font-size:11.5px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.95);padding:4px 9px;border-radius:7px;pointer-events:none;box-shadow:0 2px 8px rgba(9,58,98,.28)}
+.pin.flip span{left:auto;right:32px}
+.pin.mute span{opacity:0}
+
+/* ═══════ 展开区：在页面流里自然长高，不做固定高度的滚动框 ═══════ */
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s cubic-bezier(.22,.7,.2,1)}
+.more.open{grid-template-rows:1fr}
+.more-in{overflow:hidden;min-height:0}
+.more-in>*{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.more.open .more-in>*{opacity:1;transform:none}
+.more.open .more-in>*:nth-child(1){transition-delay:.12s}
+.more.open .more-in>*:nth-child(2){transition-delay:.22s}
+.more.open .more-in>*:nth-child(3){transition-delay:.32s}
+.more.open .more-in>*:nth-child(4){transition-delay:.42s}
+.more.open .more-in>*:nth-child(5){transition-delay:.52s}
+.more.open .more-in>*:nth-child(6){transition-delay:.62s}
+.more-in>*{margin-top:10px}
+.more-in>*:first-child{margin-top:12px}
+
+/* 展开内容的卡片 */
+.card2{background:#fff;border-radius:13px;padding:14px 15px;border:1px solid var(--line);font-size:13.5px;line-height:1.75;color:var(--ink2);box-shadow:0 2px 10px rgba(30,136,200,.06)}
+.card2 b{color:var(--sea-d);font-weight:600}
+.card2 h6{font-size:11.5px;letter-spacing:.14em;color:var(--mute);font-weight:600;margin-bottom:8px}
+.card2.warn{background:var(--warn-l);border-color:#F3D6C2}
+.card2.warn b{color:var(--warn)}
+.screen.dark .card2{background:#fff;border-color:var(--line);color:var(--ink2)}
+.screen.dark .card2 b{color:var(--sea-d)}
+.screen.dark .card2 h6{color:var(--mute)}
+.screen.dark .card2.warn{background:var(--warn-l);border-color:#F3D6C2}
+.screen.dark .card2.warn b{color:var(--warn)}
+
+/* 数据条 */
+.metric{margin-top:11px}
+.metric:first-child{margin-top:0}
+.metric .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12.5px;color:var(--ink2)}
+.metric .row b{font-size:15px;font-weight:700;color:var(--sea-d);white-space:nowrap}
+.metric .track{height:7px;border-radius:4px;background:#DCEBF5;margin-top:5px;overflow:hidden}
+.metric .fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--sea),#5CB4E8);width:0;transition:width 1.1s cubic-bezier(.2,.7,.2,1) .3s}
+.more.open .metric .fill{width:var(--w)}
+.metric .sub{font-size:11.5px;color:var(--mute);margin-top:4px;line-height:1.5}
+.screen.dark .metric .row{color:var(--ink2)}
+.screen.dark .metric .row b{color:var(--sea-d)}
+.screen.dark .metric .track{background:#DCEBF5}
+.screen.dark .metric .sub{color:var(--mute)}
+
+/* 展开里的图集 */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gal figure{margin:0;border-radius:10px;overflow:hidden;background:#D5E9F6}
+.gal figure img{width:100%;height:104px;object-fit:cover}
+.gal figcaption{padding:6px 8px 7px;background:#fff;font-size:11px;line-height:1.45;color:var(--mute)}
+.gal figure.wide{grid-column:1/-1}
+.gal figure.wide img{height:152px}
+.screen.dark .gal figcaption{background:#fff;color:var(--mute)}
+
+/* ═══════ 四层剖面：上下顺序排布，展开内容插在本层下方 ═══════ */
+#profile{background:linear-gradient(180deg,#E6F3FB 0%,#D2E9F8 100%);padding:54px 0 48px}
+#profile .phead{padding:0 22px 20px;max-width:var(--cw);margin:0 auto}
+#profile .phead .kicker{font-size:12px;letter-spacing:.2em;color:var(--sea-d)}
+#profile .phead h2{font-size:24px;color:var(--ink);margin-top:7px;line-height:1.32}
+#profile .phead p{font-size:13px;line-height:1.7;color:var(--ink2);margin-top:9px}
+#stack{max-width:var(--cw);margin:0 auto;padding:0 22px}
+/* 每层一个块。上一层和下一层之间用 48px 的曲线边咬合：
+   下层的上沿是波浪线，向上盖住上层的底边 48px。
+   展开区在页面流里长高，把下面的层整体往下推 —— 上下层始终保持原顺序。 */
+.band{position:relative}
+.band .vis{position:relative;height:198px;overflow:hidden;cursor:pointer}
+.band:first-child .vis{height:150px}
+.band + .band .vis{margin-top:-48px}
+.band .bg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+/* 层与层之间的波浪分界线：画在 .vis 外面，不受 clip-path 裁掉 */
+.band .edge{position:absolute;left:0;top:0;width:100%;height:54px;pointer-events:none;overflow:visible}
+.band .tint{position:absolute;inset:0;pointer-events:none}
+.band .shade{position:absolute;inset:0;pointer-events:none;background:rgba(255,255,255,.5);opacity:0;transition:opacity .4s ease}
+.band.is-dim .shade{opacity:1}
+.band .label{position:absolute;left:16px;top:56px;pointer-events:none;font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.92);text-shadow:0 1px 10px rgba(0,0,0,.75)}
+.band:first-child .label{top:16px}
+.band .label b{display:block;font-size:16px;letter-spacing:.03em;margin-top:3px;font-weight:600}
+.band .label i{display:block;font-style:normal;font-size:11px;margin-top:3px;color:rgba(255,255,255,.78)}
+.band .lbtn{
+  position:absolute;right:14px;top:56px;display:inline-flex;align-items:center;gap:5px;
+  border:0;border-radius:999px;padding:5px 12px 5px 5px;cursor:pointer;
+  background:rgba(255,255,255,.94);color:var(--ink);font:inherit;font-size:12px;font-weight:600;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s ease;
+}
+.band:first-child .lbtn{top:16px}
+.band .lbtn::before{content:"+";width:19px;height:19px;border-radius:50%;background:var(--sea);color:#fff;font-size:13px;font-weight:700;line-height:19px;text-align:center}
+.band .lbtn[aria-expanded="true"]{background:var(--sea);color:#fff}
+.band .lbtn[aria-expanded="true"]::before{content:"−";background:#fff;color:var(--sea)}
+/* 展开区：在本层下方自然长高。底部留 68px，其中 48px 会被下一层的波浪边盖住 */
+.band .more{margin-top:0}
+.band .more-in>.lp{
+  margin-top:0;padding:16px 16px 68px;
+  background:rgba(255,255,255,.88);border-left:3px solid var(--sea);border-radius:0 12px 12px 0;
+  box-shadow:0 6px 22px rgba(30,136,200,.10);
+}
+.band:last-child .more-in>.lp{padding-bottom:20px}
+.band .more-in>*:first-child{margin-top:0}
+/* .more-in 下只有一个 .lp 容器，容器本身不参与淡入，逐项淡入的是 .lp 的子元素 */
+.more-in>.lp{opacity:1;transform:none}
+.lp>*{margin-top:10px;opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+.lp>*:first-child{margin-top:0}
+.more.open .lp>*{opacity:1;transform:none}
+.more.open .lp>*:nth-child(1){transition-delay:.16s}
+.more.open .lp>*:nth-child(2){transition-delay:.26s}
+.more.open .lp>*:nth-child(3){transition-delay:.36s}
+.more.open .lp>*:nth-child(4){transition-delay:.46s}
+.more.open .lp>*:nth-child(5){transition-delay:.56s}
+.more.open .lp>*:nth-child(6){transition-delay:.66s}
+.more.open .lp>*:nth-child(7){transition-delay:.76s}
+.lp .card2{background:var(--sea-ll);border-color:#D5E9F6;color:var(--ink2);box-shadow:none}
+.lp .card2 b{color:var(--sea-d)}
+.lp .card2 h6{color:var(--mute)}
+.lp .metric .row{color:var(--ink2)}
+.lp .metric .row b{color:var(--sea-d)}
+.lp .metric .track{background:#DCEBF5}
+.lp .metric .sub{color:var(--mute)}
+.lp .gal figcaption{background:#fff;color:var(--mute)}
+.lp .rule{padding:11px 13px;background:var(--accent-l);border-left:3px solid var(--accent);border-radius:0 9px 9px 0;font-size:12.5px;line-height:1.65;color:#7A5208}
+.lp .rule em{font-style:normal;font-weight:700;color:var(--accent-d)}
+.lp .cap{font-size:11px;color:var(--mute);line-height:1.5}
+.lp .chips{display:flex;flex-wrap:wrap;gap:6px}
+.lp .chip{font-size:12px;background:#E3F1FA;color:var(--sea-d);padding:5px 9px;border-radius:8px;white-space:nowrap}
+.mini{display:flex;gap:12px;align-items:center}
+.mini .mt{font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.mini .mt b{display:block;font-size:13px;color:var(--sea-d);margin-bottom:2px}
+
+/* ═══════ 接力三段 ═══════ */
+.relay{margin-top:22px}
+.relay .step{display:flex;gap:14px;position:relative}
+.relay .num{flex:0 0 30px;height:30px;border-radius:50%;background:var(--sea);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;position:relative;z-index:2}
+.relay .step:not(:last-child)::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:linear-gradient(var(--sea),rgba(30,136,200,.14))}
+.relay .txt{flex:1;padding-top:3px;padding-bottom:18px}
+.relay .txt h4{font-size:16px;font-weight:600;line-height:1.4}
+.relay .txt p{font-size:13.5px;line-height:1.7;color:var(--ink2);margin-top:4px}
+.relay .txt .cond{font-size:12px;color:var(--sea-d);margin-top:5px}
+
+/* ═══════ 两笔账 ═══════ */
+.ledger{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:13px;padding:15px 14px;border:1px solid var(--line);box-shadow:0 2px 10px rgba(30,136,200,.06)}
+.card .k{font-size:11.5px;letter-spacing:.1em;color:var(--mute)}
+.card .v{font-size:21px;font-weight:700;color:var(--sea-d);margin-top:5px;line-height:1.25}
+.card .v small{font-size:13px;font-weight:600}
+.card .d{font-size:12px;line-height:1.55;color:var(--mute);margin-top:6px}
+.card.wide{grid-column:1 / -1}
+.card.warn{background:var(--warn-l);border-color:#F3D6C2}
+.card.warn .v{color:var(--warn)}
+.bar{margin-top:0}
+.bar .cap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-bottom:6px}
+.bar .cap b{color:var(--sea-d)}
+.bar .track{height:14px;border-radius:7px;background:#DCEBF5;overflow:hidden;display:flex}
+.bar .seg{height:100%}
+.bar .seg.used{background:var(--sea)}
+.bar .seg.free{background:#A9CFE8}
+.bar .legend{font-size:11.5px;color:var(--mute);margin-top:7px;line-height:1.6}
+
+/* ═══════ 横向对比 ═══════ */
+.cmp{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.cmp .item{background:#fff;border-radius:13px;overflow:hidden;border:1px solid var(--line);box-shadow:0 2px 10px rgba(30,136,200,.06)}
+.cmp .item img{width:100%;height:150px;object-fit:cover}
+.cmp .item .bd{padding:13px 14px 14px}
+.cmp .item h4{font-size:16px;font-weight:600;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cmp .item h4 span{font-size:11.5px;font-weight:500;color:var(--mute)}
+.cmp .item .rows{margin-top:9px;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:12.5px}
+.cmp .item .rows dt{color:var(--mute)}
+.cmp .item .rows dd{color:var(--ink2);font-weight:500}
+.cmp .item .key{margin-top:10px;padding:8px 10px;background:var(--accent-l);border-radius:8px;font-size:12px;line-height:1.6;color:var(--accent-d)}
+
+/* ═══════ 生态 ═══════ */
+.eco{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eco .m{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 13px;box-shadow:0 2px 10px rgba(30,136,200,.06)}
+.eco .m .k{font-size:11.5px;color:var(--mute);line-height:1.45}
+.eco .m .v{font-size:26px;font-weight:700;color:var(--sea-d);margin-top:6px;line-height:1.1}
+.eco .m .v small{font-size:14px}
+.eco .m .d{font-size:11.5px;color:var(--mute);margin-top:6px}
+.eco .m.wide{grid-column:1 / -1;background:var(--accent-l);border-color:#F0D49A}
+.eco .m.wide .k{color:var(--ink2)}
+
+/* ═══════ 时间轴 ═══════ */
+.tl{margin-top:22px;position:relative;padding-left:20px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--sea),rgba(30,136,200,.14))}
+.tl .n{position:relative;padding-bottom:20px}
+.tl .n:last-child{padding-bottom:0}
+.tl .n::before{content:"";position:absolute;left:-20px;top:5px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--sea)}
+.tl .n.now::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 5px rgba(245,166,35,.2)}
+.tl .date{font-size:12px;letter-spacing:.06em;color:var(--sea-d);font-weight:600}
+.tl h4{font-size:15.5px;font-weight:600;margin-top:4px;line-height:1.42}
+.tl .n.now h4{color:var(--accent-d)}
+
+/* ═══════ 尾声 ═══════ */
+.q{margin-top:18px;font-size:19px;line-height:1.6;font-weight:600;color:var(--ink)}
+.qa{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.qa .item{background:#fff;border-left:3px solid var(--sea);border-radius:0 10px 10px 0;padding:12px 14px;font-size:13.5px;line-height:1.7;color:var(--ink2);box-shadow:0 2px 10px rgba(30,136,200,.06)}
+.tail{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tail .m{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px;box-shadow:0 2px 10px rgba(30,136,200,.06)}
+.tail .m .v{font-size:21px;font-weight:700;color:var(--sea-d)}
+.tail .m .k{font-size:11.5px;color:var(--mute);margin-top:5px;line-height:1.5}
+
+#credit{background:#D5EBF8;color:var(--ink2);padding:36px 0 44px;font-size:12px;line-height:1.8}
+#credit h4{font-size:13px;color:var(--sea-d);letter-spacing:.12em;margin-bottom:10px;font-weight:600}
+#credit p{margin-top:9px}
+#credit .warn{margin-top:14px;padding:11px 13px;background:#fff;border:1px solid var(--line);border-radius:9px;color:var(--ink2);line-height:1.7}
+
+/* ═══════ 图上按钮：点开后在按钮旁边浮出半透明气泡，不撑高页面 ═══════ */
+.fig{overflow:visible}
+.fig img{border-radius:14px 14px 0 0}
+.fig figcaption{border-radius:0 0 14px 14px}
+.pinbox{position:absolute;width:0;height:0;z-index:5}
+/* 打开的气泡要压在同图其他按钮之上 */
+.pinbox.is-open{z-index:20}
+/* 原来整个按钮 rotate(180deg)，连标签文字一起转了 —— 现在只换符号，不转按钮 */
+.pin[aria-expanded="true"]{background:#fff;color:var(--sea);transform:none}
+.tip{
+  position:absolute;z-index:6;display:block;width:min(292px,calc(100% - 12px));
+  opacity:0;transform:translateY(6px) scale(.97);transform-origin:0 0;pointer-events:none;
+  transition:opacity .26s ease,transform .32s cubic-bezier(.2,.8,.2,1);
+}
+.tip.open{opacity:1;transform:none;pointer-events:auto}
+.tip-in{
+  padding:13px 14px;border-radius:13px;
+  background:rgba(255,255,255,.96);border:1px solid #C4DDF0;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 12px 32px rgba(9,58,98,.28);
+}
+.tip .more-in>*{opacity:1;transform:none;margin-top:10px}
+.tip .more-in>*:first-child{margin-top:0}
+.tip .card2{background:transparent;border:0;padding:0;font-size:13px;line-height:1.72;color:var(--ink2);box-shadow:none}
+.tip .card2+.card2{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+
+@media (min-width:820px){
+  #cover h1{font-size:46px} .screen h2{font-size:31px} .lede{font-size:16.5px}
+  #profile .phead h2{font-size:30px}
+  .cmp{flex-direction:row;flex-wrap:wrap} .cmp .item{flex:1 1 30%}
+  .cmp .more{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════ 封面 ═══════ -->
+<section id="cover">
+  <img src="assets/cover.jpg" alt="伏羲一号风渔融合平台航拍">
+  <div class="veil"></div>
+  <div class="txt">
+    <div class="kicker">融合新闻 · 数据新闻</div>
+    <h1>上面发电<br>下面养鱼</h1>
+    <div class="sub">广东海上的"一海两赚"魔法，<br>是怎么从一个项目变成一条规则的</div>
+    <div class="how">
+      <span class="spot" aria-hidden="true" style="pointer-events:none">展开</span>
+      <span>全文带这种按钮的地方都可以点开，<br>看数字背后的细节。</span>
+    </div>
+    <div style="font-size:11.5px;margin-top:16px;color:rgba(255,255,255,.6);letter-spacing:.04em">汕尾 · 后湖海上风电场 · "伏羲一号"</div>
+  </div>
+  <div class="go">↓ 往下看</div>
+</section>
+
+<!-- ═══════ 导语 ═══════ -->
+<section class="screen">
+  <div class="wrap">
+    <div class="eyebrow">2026 年 7 月 1 日 · 起捕</div>
+    <h2>距离岸边 11 公里，<br>起网机收紧缆绳</h2>
+    <p class="lede">
+      汕尾陆丰后湖外海，大片网衣浮出水面。一兜兜青褐色的石斑鱼在阳光下翻腾，工人分拣、装进冰水箱。这座平台叫<b>"伏羲一号"</b>，它站在 50 万千瓦海上风电场的正中央。
+    </p>
+
+    <div class="fig">
+      <img src="assets/my_harvest.jpg" alt="明渔一号收鱼现场，X 形斜撑与导管架结构">
+      <button class="pin" style="left:32%;top:36%" aria-expanded="false" aria-controls="m-net" aria-label="网衣与斜撑"><span>网衣与斜撑</span></button>
+      <button class="pin flip" style="left:74%;top:54%" aria-expanded="false" aria-controls="m-harvest" aria-label="起网分拣"><span>起网分拣</span></button>
+      <figcaption>同类项目的收鱼现场：交叉斜撑与导管架露出水面，工人起网分拣。<span class="src">图：南方+（明渔一号，2023 年 11 月）</span></figcaption>
+    </div>
+
+    <div class="more" id="m-net"><div class="more-in">
+      <div class="card2">
+        <h6>网衣与斜撑</h6>
+        水面露出的黄色交叉斜撑是整套结构的骨架。斜撑以倾斜方式交叉布置，作用是<b>抵抗波浪的水平剪力和弯矩</b>——浪从侧面推过来时，这套交叉结构把力分散到六根桩上。网衣就挂在这套结构围出的空间里。
+      </div>
+    </div></div>
+    <div class="more" id="m-harvest"><div class="more-in">
+      <div class="card2">
+        <h6>起网分拣</h6>
+        起网机收紧缆绳，网衣浮出水面，工人分拣后装进冰水箱。
+      </div>
+    </div></div>
+
+    <p class="lede">
+      这批石斑鱼是"陆海接力"养出来的：幼鱼在岸基育苗车间长大，移到近海网箱适应，最后送到这座深远海平台。
+      <button class="spot" aria-expanded="false" aria-controls="m-relay">三段怎么走</button>
+    </p>
+    <div class="more" id="m-relay"><div class="more-in">
+      <div class="card2">
+        <h6>陆海接力三段</h6>
+        <b>岸基育苗</b>：幼鱼在陆地育苗车间养到一定规格，那里有稳定温控和水质，能降低疾病风险。<br>
+        <b>近海标粗</b>：移到近海网箱适应海洋环境。<br>
+        <b>深远海养成</b>：最后才送进"伏羲一号"，这才是真正在台风区里养鱼的那一段。
+      </div>
+      <div class="card2">
+        平台所在的后湖海域离岸约 11 公里，是无掩护的开阔海区。这里台风频发、风急浪高，后湖海上风电场建设时<b>全年有效施工窗口期不足 100 天</b>。鱼苗直接投进去，扛不住。
+      </div>
+    </div></div>
+
+    <p class="lede">
+      网箱里，生长速度稳定在<b>每月 0.15 公斤</b>，起捕时平均每尾 <b>1.25 公斤</b>。
+      <button class="spot" aria-expanded="false" aria-controls="m-feed">饲料为什么少一半</button>
+    </p>
+    <div class="more" id="m-feed"><div class="more-in">
+      <div class="card2">
+        <h6>活饵料</h6>
+        更意外的是，<b>人工饲料比行业标准少了一半</b>——蓝圆鲹、竹荚鱼这些野生小鱼群自己涌进网箱，成了石斑鱼的活饵料。
+      </div>
+      <div class="card2"><h6>对比</h6>
+        <div class="metric" style="--w:50%">
+          <div class="row"><span>人工饲料投喂量</span><b>行业标准的一半</b></div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="sub">野生小鱼群涌入网箱，成为天然活饵料</div>
+        </div>
+      </div>
+    </div></div>
+
+    <p class="lede">
+      平台 2024 年 9 月投运，预计年产优质海水鱼类约 <b>900 吨</b>、年产值 <b>5400 万元</b>，对应 2 亿元的平台投资。
+    </p>
+
+    <p class="lede">
+      一片海面上，风机在转，网箱在养。同一片海域，水面、水体、海床、底土，各自归谁？
+    </p>
+  </div>
+</section>
+
+<!-- ═══════ 四层剖面：上下顺序排布，展开内容插在本层下方 ═══════ -->
+<section id="profile">
+  <div class="phead">
+    <div class="kicker">核心结构</div>
+    <h2>一片海，垂直切成四层</h2>
+    <p>从上到下四层依次排开。点任意一层，细节就在它下面长出来，上下层照原样排在两边。</p>
+  </div>
+  <div id="stack"></div>
+</section>
+
+<!-- ═══════ 一、陆海接力 ═══════ -->
+<section class="screen">
+  <div class="wrap">
+    <div class="eyebrow">一 · 为什么要在陆地上先养一遍</div>
+    <h2>石斑鱼不是一出生<br>就能放进外海的</h2>
+    <p class="lede">
+      空间不够、台风难扛、冷链半径又短——三条限制叠在一起，把养殖往深远海推。而深远海养殖缺的正是能抗风浪的装备。海上风电恰好有现成的答案：<b>它本来就要在台风区立桩</b>。
+    </p>
+    <button class="spot block" aria-expanded="false" aria-controls="m-why">三条限制分别是什么</button>
+    <div class="more" id="m-why"><div class="more-in">
+      <div class="card2">
+        <h6>空间不够</h6>
+        汕尾全市海域面积 2.39 万平方公里，海岸线 467.5 公里居全省第二，但传统近海养殖长期存在<b>小、散、乱</b>的问题，近岸空间已经饱和。
+      </div>
+      <div class="card2">
+        <h6>台风难扛</h6>
+        后湖海域是无掩护的开阔海区，后湖海上风电场建设时<b>全年有效施工窗口期不足 100 天</b>。
+      </div>
+      <div class="card2">
+        <h6>冷链半径短</h6>
+        深远海离岸远，活鱼运输和冷链的半径都被拉长，这是往深海走必须付的代价。
+      </div>
+      <div class="card2">
+        两个难题在同一片海域撞上，催生了<b>"风渔融合"</b>：风电场本来就要在台风区立桩，那套桩基技术正好能用来挂网箱。
+      </div>
+    </div></div>
+
+    <div class="relay">
+      <div class="step">
+        <div class="num">1</div>
+        <div class="txt">
+          <h4>岸基育苗</h4>
+          <p>幼鱼先在陆地上的育苗车间里养到一定规格。那里有稳定的温控和水质，能降低疾病风险。</p>
+          <div class="cond">环境：可控温控 · 稳定水质</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div class="txt">
+          <h4>近海标粗</h4>
+          <p>再移到近海网箱适应海洋环境，完成从人工水体到自然海水的过渡。</p>
+          <div class="cond">环境：近岸 · 浪况较缓</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div class="txt">
+          <h4>深远海养成</h4>
+          <p>最后才送进"伏羲一号"。这才是真正在台风区里养鱼的那一段。</p>
+          <div class="cond">环境：离岸 11 公里 · 无掩护开阔海区</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fig">
+      <img src="assets/fry.jpg" alt="投苗特写：网衣、桁架与海水">
+      <button class="pin" style="left:28%;top:46%" aria-expanded="false" aria-controls="m-fry" aria-label="网衣"><span>网衣</span></button>
+      <button class="pin flip" style="left:68%;top:28%" aria-expanded="false" aria-controls="m-fry2" aria-label="桁架"><span>桁架</span></button>
+      <figcaption>投苗现场：网衣与桁架结构在水面上下交界。<span class="src">图：南方+（盛唐一号，2025 年 9 月）</span></figcaption>
+    </div>
+    <div class="more" id="m-fry"><div class="more-in">
+      <div class="card2">
+        <h6>网衣</h6>
+        网衣围出养殖空间，是网箱真正的"墙"。幼鱼从岸基车间移到这里，先在近海环境里适应。
+      </div>
+    </div></div>
+    <div class="more" id="m-fry2"><div class="more-in">
+      <div class="card2">
+        <h6>桁架</h6>
+        桁架是挂网衣的骨架。深远海版本的桁架要承受台风，所以比近海网箱的桁架粗得多，并且和桩基连成一体。
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══════ 二、两笔账 ═══════ -->
+<section class="screen">
+  <div class="wrap">
+    <div class="eyebrow">二 · 两笔账</div>
+    <h2>一片海，<br>被用了两次</h2>
+    <p class="lede">
+      汕尾市政府副秘书长余振光这样概括这座平台的价值：<b>"既能产生养殖收益，又能获得发电收益"</b>。这两笔收益，都出自同一片海。
+    </p>
+
+    <div class="ledger">
+      <div class="card">
+        <div class="k">发电这笔</div>
+        <div class="v">14.89 亿 kWh</div>
+        <div class="d">后湖风电场 91 台 5.5 兆瓦风机，2021 年 11 月全部并网，年上网电量</div>
+      </div>
+      <div class="card">
+        <div class="k">养殖这笔</div>
+        <div class="v">5400 万元</div>
+        <div class="d">"伏羲一号"预计年产值，2024 年投运时的预计值</div>
+      </div>
+    </div>
+
+    <p class="lede">
+      风机立在海里，占掉<b>一成</b>海域；网箱放在风机之间的空海里，用掉<b>剩下那九成</b>。同一片海，先被风电场用了一次，又被养殖用了一次——这就是"一海两赚"。
+      <button class="spot" aria-expanded="false" aria-controls="m-90">那 90% 在哪</button>
+    </p>
+    <div class="more" id="m-90"><div class="more-in">
+      <div class="card2"><h6>风电场海域空间</h6>
+        <div class="bar">
+          <div class="cap"><span>风机与海缆用海</span><b>约 10%</b></div>
+          <div class="track"><div class="seg used" style="width:10%"></div><div class="seg free" style="width:90%"></div></div>
+          <div class="legend">据项目方测算，风电机组透水构筑物用海和海底电缆用海，一般不超过风电场海域面积的 <b>10%</b>。"伏羲一号"就建在剩下那 90% 里面——它位于后湖风电场中心场区，在风机之间的空出海域开展养殖。</div>
+        </div>
+      </div>
+    </div></div>
+
+    <div class="fig">
+      <img src="assets/solar.jpg" alt="平台顶部光伏板阵列">
+      <button class="pin" style="left:54%;top:40%" aria-expanded="false" aria-controls="m-solar" aria-label="平台自备绿电"><span>平台自备绿电</span></button>
+      <figcaption>平台顶部的光伏板阵列，与一台 50 千瓦风机、储能设备共同构成平台自用的绿电系统。<span class="src">图：南方+（盛唐一号，2025 年 9 月）</span></figcaption>
+    </div>
+    <div class="more" id="m-solar"><div class="more-in">
+      <div class="card2">
+        <h6>平台自备绿电</h6>
+        平台上还有一套自己的绿电系统：50 千瓦抗台风风机、18 千瓦光伏组件、400 千瓦时电化学储能，为增氧机、投喂系统、监测设备供电，100% 绿色用能。
+        <div class="metric" style="--w:12%">
+          <div class="row"><span>50 kW 风机</span><b>自用</b></div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="sub">抗台风型风力发电机组</div>
+        </div>
+        <div class="metric" style="--w:5%">
+          <div class="row"><span>18 kW 光伏</span><b>自用</b></div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="sub">平台顶部光伏板阵列</div>
+        </div>
+        <div class="metric" style="--w:100%">
+          <div class="row"><span>400 kWh 储能</span><b>电化学储能</b></div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="sub">配合风机与光伏，实现 100% 绿色用能</div>
+        </div>
+      </div>
+      <div class="card2">
+        <h6>顺带说一句</h6>
+        这套绿电<b>只供平台自用，不向电网送电</b>，省的是平台自己的电费，不算在"两赚"里。它让养殖那笔更省。
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══════ 三、结构 ═══════ -->
+<section class="screen">
+  <div class="wrap">
+    <div class="eyebrow">三 · 结构</div>
+    <h2>它凭什么在台风里站住</h2>
+    <p class="lede">
+      "伏羲一号"采用<b>"6 桩 + 斜撑 + 双上部组块"</b>的桩基桁架式结构。6 根钢桩打入海底，每根长约 66 米，总重约 1552 吨。
+      <button class="spot" aria-expanded="false" aria-controls="m-struct">结构细节</button>
+    </p>
+    <div class="more" id="m-struct"><div class="more-in">
+      <div class="card2">
+        <h6>三部分重量</h6>
+        <div class="metric" style="--w:52%">
+          <div class="row"><span>6 根钢桩</span><b>约 1552 吨</b></div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="sub">每根长约 66 米，打入海底</div>
+        </div>
+        <div class="metric" style="--w:100%">
+          <div class="row"><span>导管架连同附属结构</span><b>约 3000 吨</b></div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="sub">水面以上到海床的连接结构</div>
+        </div>
+        <div class="metric" style="--w:25%">
+          <div class="row"><span>上建平台</span><b>约 750 吨</b></div>
+          <div class="track"><div class="fill"></div></div>
+          <div class="sub">平台上部组块，人员作业与设备所在</div>
+        </div>
+      </div>
+      <div class="card2">
+        <h6>斜撑的作用</h6>
+        斜撑以倾斜方式交叉布置，作用是<b>抵抗波浪的水平剪力和弯矩</b>。浪从侧面推过来时，这套交叉结构把力分散到六根桩上。
+      </div>
+      <div class="card2">
+        <h6>为什么是桩基</h6>
+        国内现有的海洋牧场养殖网箱，多采用半潜式、全潜式或升降式结构来规避台风。这些结构适合遮蔽海域，在风大浪急的开阔海区却难以满足抗台需求。结合风电场建设中已经成熟的桩基技术，研发团队<b>首次在南海开阔海域建成了桩基式海洋牧场网箱</b>。
+      </div>
+      <div class="card2">
+        <h6>整体式建造</h6>
+        平台连同内部电气设备都在陆地上组装完成，再整体运输到海上安装。2024 年 7 月在广州打捞局新会基地完工，随后运抵汕尾后湖风电场海域。
+      </div>
+    </div></div>
+
+    <div class="fig">
+      <img src="assets/fx_front.jpg" alt="伏羲一号正面照，可见双上部组块结构与两侧风机">
+      <button class="pin" style="left:28%;top:28%" aria-expanded="false" aria-controls="m-dual" aria-label="双上部组块"><span>双上部组块</span></button>
+      <button class="pin flip" style="left:64%;top:76%" aria-expanded="false" aria-controls="m-leg" aria-label="桩腿与斜撑"><span>桩腿与斜撑</span></button>
+      <figcaption>"伏羲一号"正面：可见双上部组块结构，两侧是海上风电机组。<span class="src">图：新华社 邓华摄 / 广东省农业农村厅转载</span></figcaption>
+    </div>
+    <div class="more" id="m-dual"><div class="more-in">
+      <div class="card2">
+        <h6>双上部组块</h6>
+        平台有<b>两个上部组块</b>，一左一右立在桩基之上。人员作业、设备、控制系统都在这两个组块里。
+      </div>
+    </div></div>
+    <div class="more" id="m-leg"><div class="more-in">
+      <div class="card2">
+        <h6>桩腿与斜撑</h6>
+        水面以下的这部分才是抗台的关键：6 根钢桩一直贯入海床，斜撑把六根桩连成一体。平台在水下的轮廓比水上更大。
+      </div>
+    </div></div>
+
+    <p class="lede">
+      这套结构的设计标准是<b>可正面抗击 17 级超强台风</b>。2024 年台风"摩羯"的外围环流过境汕尾海域，事后检查，平台设备完好率 100%。
+      <button class="spot" aria-expanded="false" aria-controls="m-typhoon">设计时怎么算的</button>
+    </p>
+    <div class="more" id="m-typhoon"><div class="more-in">
+      <div class="card2">
+        因为没有先例，设计环节的困难远大于建造。"伏羲一号"在设计时模拟超强台风等极端工况下的平台受力分析，建立了一套<b>超强台风对养殖平台安全性影响的量化评估方法</b>。
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══════ 四、横向对比 ═══════ -->
+<section class="screen">
+  <div class="wrap">
+    <div class="eyebrow">四 · 三种技术路线</div>
+    <h2>同一个思路，<br>三种不同的打桩方式</h2>
+    <p class="lede">
+      广东已经有三个风渔融合项目跑通了，各自选了不同的结构方案。
+    </p>
+
+    <div class="cmp">
+      <div class="item">
+        <img src="assets/fx_air.jpg" alt="伏羲一号航拍，平台与作业船">
+        <div class="bd">
+          <h4>伏羲一号 <span>中广核 · 2024</span></h4>
+          <dl class="rows">
+            <dt>海域</dt><dd>汕尾后湖，离岸约 11 公里</dd>
+            <dt>结构</dt><dd>桩基桁架式（6 桩 + 斜撑）</dd>
+            <dt>养殖水体</dt><dd>6.3 万立方米</dd>
+            <dt>抗台</dt><dd>17 级（设计值）</dd>
+          </dl>
+          <div class="key">6 根钢桩直接打入海床，每根长约 66 米。</div>
+          <button class="spot block" aria-expanded="false" aria-controls="m-c1">看细节</button>
+        </div>
+      </div>
+      <div class="more" id="m-c1"><div class="more-in">
+        <div class="card2">
+          <h6>伏羲一号</h6>
+          位于后湖 50 万千瓦风电场<b>中心场区</b>，在风机之间的空出海域开展养殖。养殖水体 6.3 万立方米，是三个项目里最大的。
+        </div>
+      </div></div>
+
+      <div class="item">
+        <img src="assets/st_body.jpg" alt="盛唐一号本体全景，黄色桁架与吸力筒基础">
+        <div class="bd">
+          <h4>盛唐一号 <span>大唐 · 2025</span></h4>
+          <dl class="rows">
+            <dt>海域</dt><dd>汕头南澳勒门Ⅰ风电场</dd>
+            <dt>结构</dt><dd>吸力筒基础桁架式</dd>
+            <dt>养殖水体</dt><dd>1.36 万立方米</dd>
+            <dt>抗台</dt><dd>16 级</dd>
+          </dl>
+          <div class="key">全国首个吸力筒基础风渔融合平台。吸力筒可迁移，<b>对海床的长期扰动更低</b>——这是与伏羲一号桩基方案的关键差异。</div>
+          <button class="spot block" aria-expanded="false" aria-controls="m-c2">看细节</button>
+        </div>
+      </div>
+      <div class="more" id="m-c2"><div class="more-in">
+        <div class="card2">
+          <h6>盛唐一号</h6>
+          汕头市首个"海上风电+海洋牧场"示范项目，依托大唐南澳勒门Ⅰ海上风电<b>扩建</b>项目。搭载自动投喂、水质水文监测、水下监控等数字化装备。
+        </div>
+        <div class="card2">
+          <h6>吸力筒基础是什么</h6>
+          不用把桩打进海床，而是靠负压把筒体"吸"进海床。所以它<b>可迁移</b>，对海床的长期扰动更低——这是与伏羲一号打桩方案最本质的区别。
+        </div>
+      </div></div>
+
+      <div class="item">
+        <img src="assets/my_water.jpg" alt="明渔一号水面视角，X 形斜撑与导管架">
+        <div class="bd">
+          <h4>明渔一号 <span>明阳 · 2023</span></h4>
+          <dl class="rows">
+            <dt>海域</dt><dd>阳江阳西，离岸约 69 公里</dd>
+            <dt>结构</dt><dd>导管架加网箱</dd>
+            <dt>养殖水体</dt><dd>0.5 万立方米</dd>
+            <dt>抗台</dt><dd>17 级</dd>
+          </dl>
+          <div class="key">离岸最远的一个。2023 年 11 月首批金鲳鱼 9000 余斤，2024 年第二季 8 万余斤，2026 年 10 月第四季 4 万余斤。</div>
+          <button class="spot block" aria-expanded="false" aria-controls="m-c3">看细节</button>
+        </div>
+      </div>
+      <div class="more" id="m-c3"><div class="more-in">
+        <div class="card2">
+          <h6>明渔一号</h6>
+          三个项目里<b>离岸最远</b>（约 69 公里），养殖水体也最小（0.5 万立方米）。2023 年 8 月 12 日吊装，配套 12 兆瓦风机，年渔获量约 75 吨。
+        </div>
+      </div></div>
+    </div>
+
+    <button class="spot block" aria-expanded="false" aria-controls="m-ind">行业怎么看</button>
+    <div class="more" id="m-ind"><div class="more-in">
+      <div class="card2">
+        <h6>还没有收敛到统一方案</h6>
+        三峡集团科学技术研究院院长刘笑驰：我国在海上风电与海洋牧场融合领域，<b>"已从早期的概念试验发展为具备多种成熟技术路线的工程实践"</b>。三种结构各自对应不同的海况和离岸距离。
+      </div>
+      <div class="card2">
+        <h6>以渔养电</h6>
+        三峡能源海上风电事务部张继立："'海上风电+海洋牧场'模式通过'水上发电+水下养殖'实现一水两用，形成人工鱼礁效应，促进生态协同，且<b>渔业收益反哺风电运营</b>形成'以渔养电'良性循环。"
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══════ 五、生态 ═══════ -->
+<section class="screen dark">
+  <div class="wrap">
+    <div class="eyebrow">五 · 生态</div>
+    <h2>那 90% 的闲置海域，<br>价值发生了什么变化</h2>
+    <p class="lede">
+      中广核新能源研究院、中国科学院南海海洋研究所、红海湾实验室联合开展的《海上风电与海洋牧场生态互促机制研究》，追踪了 2021 年至 2026 年间整个汕尾海上风电场海域的变化。
+    </p>
+
+    <div class="eco">
+      <div class="m">
+        <div class="k">大型底栖动物<br>种类</div>
+        <div class="v">+128<small>%</small></div>
+        <div class="d">分布密度 +156%</div>
+      </div>
+      <div class="m">
+        <div class="k">鱼类<br>数量密度</div>
+        <div class="v">+195<small>%</small></div>
+        <div class="d">重量密度 +24%</div>
+      </div>
+      <div class="m wide">
+        <div class="k">海域水体环境</div>
+        <div class="v" style="font-size:20px">持续优于国家一类海水水质标准</div>
+      </div>
+    </div>
+
+    <button class="spot block" aria-expanded="false" aria-controls="m-eco">平台自身的生态设计</button>
+    <div class="more" id="m-eco"><div class="more-in">
+      <div class="card2">
+        <h6>平台自身的生态设计</h6>
+        鱼虾的残饵和粪便成为贝类和藻类的食物与肥料，贝类过滤水质，藻类吸收营养，反过来让水质更清澈。风机桩基埋入海底后，本身也成了天然的人工鱼礁。
+      </div>
+    </div></div>
+
+    <div class="fig">
+      <img src="assets/workers.jpg" alt="工人在桁架上作业，周围是海水与网衣">
+      <button class="pin" style="left:46%;top:34%" aria-expanded="false" aria-controls="m-work" aria-label="平台作业"><span>平台作业</span></button>
+      <figcaption>平台上的日常作业。<span class="src on-dark">图：南方+（盛唐一号，2025 年 9 月）</span></figcaption>
+    </div>
+    <div class="more" id="m-work"><div class="more-in">
+      <div class="card2">
+        <h6>平台上的人</h6>
+        平台投运后预计为当地创造就业岗位约 <b>200 个</b>。日常作业包括投喂、监测、起网分拣，工人乘作业母船往返平台。
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ═══════ 六、制度时间轴 ═══════ -->
+<section class="screen">
+  <div class="wrap">
+    <div class="eyebrow">六 · 制度追上来了</div>
+    <h2>从"探索"<br>到"原则上应"</h2>
+
+    <p class="lede">
+      "伏羲一号"2023 年 8 月开工时，"海域立体分层设权"还只是广东的探索性政策。两年多后，它写进了自然资源部的全国性文件。
+    </p>
+
+    <div class="tl">
+      <div class="n">
+        <div class="date">2023 年 8 月 25 日</div>
+        <h4>"伏羲一号"开工</h4>
+        <p class="lede" style="margin-top:6px;font-size:13.5px">从用海申请到用海审批仅用时 <b>20 天</b>，开工当天同步颁发不动产证、水域滩涂养殖证。</p>
+      </div>
+      <div class="n">
+        <div class="date">2025 年 7 月 1 日</div>
+        <h4>《广东省促进海洋经济高质量发展条例》施行</h4>
+        <p class="lede" style="margin-top:6px;font-size:13.5px">第三十四条明确：规范有序推进海域立体分层设权工作，探索海上风电、海洋养殖、海底管线等分层用海。</p>
+        <button class="spot block" aria-expanded="false" aria-controls="m-law">条例还给了什么</button>
+      </div>
+      <div class="n">
+        <div class="date">2025 年 10 月 1 日</div>
+        <h4>《汕尾市现代化海洋牧场发展促进条例》施行</h4>
+        <p class="lede" style="margin-top:6px;font-size:13.5px">全省首部现代化海洋牧场领域市级地方性法规。汕尾推行用海各环节并联办理，创新"标准海"供应模式，由政府前置完成海域使用论证等前期工作。</p>
+      </div>
+      <div class="n now">
+        <div class="date">2026 年 12 月 6 日</div>
+        <h4>自然资源部《关于进一步推进海域分层立体利用的通知》</h4>
+        <p class="lede" style="margin-top:6px;font-size:13.5px">自印发之日起施行，有效期 5 年，同时废止 2023 年的探索性文件。除填海造地用海外，新设立和续期的海上风电、海上光伏、养殖、海底电缆管道等用海活动，<b>原则上应进行分层立体设权</b>。</p>
+        <button class="spot block" aria-expanded="false" aria-controls="m-new">通知里的几条细节</button>
+      </div>
+    </div>
+
+    <div class="more" id="m-law"><div class="more-in">
+      <div class="card2">
+        <h6>养殖用海：两证同步发</h6>
+        《广东省促进海洋经济高质量发展条例》<b>第二十条</b>专门对现代化海洋牧场作出规定：建立养殖用海审批联动机制，推动<b>同步核发海域使用权不动产权证和水域滩涂养殖证</b>，并鼓励保险机构开发覆盖海上水产养殖风险的保险品种。
+      </div>
+      <div class="card2">
+        <h6>渔民转岗有培训</h6>
+        同一份条例<b>第十九条</b>要求开展转岗转产渔民技能培训。
+      </div>
+    </div></div>
+
+    <div class="more" id="m-new"><div class="more-in">
+      <div class="card2">
+        <h6>海域被明确定义为立体空间</h6>
+        海域是<b>包含水面、水体、海床和底土在内的立体空间</b>——这正是上面那四层的划分依据。
+      </div>
+      <div class="card2">
+        <h6>相邻权利人必须协商</h6>
+        在已设立海域使用权的海域进行分层立体设权，应与已有海域使用权人<b>协商明确各自使用的立体空间范围</b>。
+      </div>
+      <div class="card2">
+        <h6>登记与示意图</h6>
+        不动产登记需记载分层立体设权信息，鼓励采用<b>三维地籍技术</b>表达权利范围边界；拟分层立体设权的项目用海，需编制<b>宗海立体空间范围示意图</b>。
+      </div>
+      <div class="card2">
+        <h6>分层设权怎么收费</h6>
+        分层立体设权的项目用海，按照<b>"一物一权、一证一缴"</b>的方式征收海域使用金；同一海域的每一个项目均视为独立的征收对象，依据其用海方式分别征收，<b>不得违规减免</b>。
+      </div>
+      <div class="card2">
+        一份示意图，要画出同一片海在垂直方向上的四层。这正是"伏羲一号"在工程上已经做到的事——<b>风机在上、网箱居中、鱼礁在海床、桩基贯入底土</b>。
+      </div>
+    </div></div>
+
+    <p class="lede">
+      从"探索"到"原则上应"，中间隔了两年多。"伏羲一号"是这条路上最早的一批样本之一。
+    </p>
+  </div>
+</section>
+
+<!-- ═══════ 结语 ═══════ -->
+<section class="screen dark">
+  <div class="wrap">
+    <div class="eyebrow">结语</div>
+    <div class="q">一片海，<br>被用了两次。</div>
+    <p class="lede">
+      "伏羲一号"站在 50 万千瓦风电场的正中央：风机占掉一成海域，网箱用掉剩下九成。<b>同一片海，先发电，再养鱼。</b>
+    </p>
+    <p class="lede">
+      更要紧的是，它把"海"从一个平面，变成了一件可以垂直切开的东西。水面、水体、海床、底土，四层各有各的权利人；两年多前这还只是广东的探索，2026 年 12 月起，它成了全国范围内<b>"原则上应"</b>的做法。
+    </p>
+    <p class="lede">
+      工程跑在规则前面，规则随后追了上来。这座平台剩下的意义，是给后面那片海留了一个可复制的样本。
+    </p>
+
+    <div class="tail">
+      <div class="m">
+        <div class="v">70 <small style="font-size:13px">平方公里</small></div>
+        <div class="k">汕尾全市累计收储海域</div>
+      </div>
+      <div class="m">
+        <div class="v">22 <small style="font-size:13px">片 / 743 km²</small></div>
+        <div class="k">优质深远海养殖区正在有序开发</div>
+      </div>
+      <div class="m">
+        <div class="v">7498 <small style="font-size:13px">个</small></div>
+        <div class="k">广东已建成重力式深水网箱，数量居全国第一</div>
+      </div>
+      <div class="m">
+        <div class="v">18 <small style="font-size:13px">个</small></div>
+        <div class="k">累计建造桁架类网箱，比 2022 年底增加 5 倍</div>
+      </div>
+    </div>
+
+    <p class="lede" style="margin-top:20px">
+      更多的海，正在被这样叠起来用。
+    </p>
+  </div>
+</section>
+
+<!-- ═══════ 信源 ═══════ -->
+<footer id="credit">
+  <div class="wrap">
+    <h4>信源说明</h4>
+    <p>事实数据来自中广核集团官网、广东省人大常委会及广东人大网政策解读、自然资源部 2026 年 12 月 6 日《关于进一步推进海域分层立体利用的通知》、新华社、经济日报、南方日报及南方+、汕尾市人民政府门户网站、汕尾日报、广东省农业农村厅新闻发布会实录等公开来源。</p>
+    <p>"全球单体最大抗台型风渔融合网箱平台""全球抗台风能力最强的网箱平台"等表述出自项目方。"既能产生养殖收益，又能获得发电收益"引自南方日报 2025 年 10 月 27 日《在大湾区畔"驭风"》对汕尾市政府副秘书长余振光的采访。</p>
+    <p>生态数据出自中广核新能源研究院、中国科学院南海海洋研究所、红海湾实验室联合开展的《海上风电与海洋牧场生态互促机制研究》，统计范围为 2021—2026 年汕尾海上风电场海域。</p>
+    
+    <div class="warn">
+      <b>图片来源与使用说明</b><br>
+      本 H5 配图为课堂展示用途，均已标注来源。伏羲一号图片来自新华社、南方日报（经广东省农业农村厅转载）；盛唐一号、明渔一号图片来自南方+。
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ════════ 图上按钮：展开区搬进图片里，做成按钮旁边的半透明气泡 ════════ */
+const TIPS = [];
+document.querySelectorAll('.fig').forEach(fig => {
+  fig.querySelectorAll('.pin').forEach(pin => {
+    const target = document.getElementById(pin.getAttribute('aria-controls'));
+    if (!target) return;
+    const box = document.createElement('div');
+    box.className = 'pinbox';
+    box.style.left = pin.style.left;
+    box.style.top = pin.style.top;
+    pin.parentNode.insertBefore(box, pin);
+    box.appendChild(pin);
+    pin.style.left = '0';
+    pin.style.top = '0';
+    target.classList.remove('more', 'open');
+    target.classList.add('tip');
+    target.removeAttribute('inert');
+    target.innerHTML = '<div class="tip-in">' + target.innerHTML + '</div>';
+    box.appendChild(target);
+    TIPS.push({ box, pin, tip: target, fig });
+  });
+});
+
+/* 气泡贴着按钮放，方向跟着标签走（flip 的按钮标签在左，气泡也朝左）；放不下就翻面 */
+function placeTip(t) {
+  const fw = t.fig.clientWidth, fh = t.fig.clientHeight;
+  if (!fw) return;
+  const bw = t.box.offsetLeft, bh = t.box.offsetTop;
+  t.tip.style.width = Math.min(292, fw - 12) + 'px';
+  const tw = t.tip.offsetWidth, th = t.tip.offsetHeight;
+  const flip = t.pin.classList.contains('flip');
+  const gap = 30;
+  let left = flip ? -tw - gap + 13 : -13 + gap - 13;
+  if (bw + left + tw > fw - 6) left = fw - 6 - tw - bw;
+  if (bw + left < 6) left = 6 - bw;
+  let top = 22;
+  if (bh + top + th > fh - 6) {
+    const up = bh - 22 - th;
+    /* 上方放得下就翻到上方；都放不下就贴着图片上沿，允许往下盖住图注 */
+    top = up > 6 ? -22 - th : 6 - bh;
+  }
+  t.tip.style.left = left + 'px';
+  t.tip.style.top = top + 'px';
+  t.tip.style.transformOrigin = (flip ? '100%' : '0') + ' ' + (top > 0 ? '0' : '100%');
+}
+/* 有气泡打开时，同图其他按钮只留圆点，标签收起来免得被压住 */
+function closeTips(except) {
+  TIPS.forEach(t => {
+    if (t.tip === except) return;
+    t.tip.classList.remove('open');
+    t.pin.setAttribute('aria-expanded', 'false');
+    t.box.classList.remove('is-open');
+  });
+}
+function muteLabels(fig, except) {
+  fig.querySelectorAll('.pin').forEach(p => {
+    if (p === except) return;
+    p.classList.toggle('mute', !!except);
+  });
+}
+
+/* ════════ 统一展开交互：全篇所有按钮都走这里 ════════ */
+document.addEventListener('click', (ev) => {
+  const btn = ev.target.closest('[aria-controls]');
+  if (!btn) {
+    if (!ev.target.closest('.tip')) {
+      closeTips(null);
+      TIPS.forEach(t => muteLabels(t.fig, null));
+    }
+    return;
+  }
+  const target = document.getElementById(btn.getAttribute('aria-controls'));
+  if (!target) return;
+  const willOpen = btn.getAttribute('aria-expanded') !== 'true';
+  if (target.classList.contains('tip')) {
+    closeTips(target);
+    const tt = TIPS.find(t => t.tip === target);
+    if (willOpen) { placeTip(tt); tt.box.classList.add('is-open'); }
+    muteLabels(tt.fig, willOpen ? tt.pin : null);
+  }
+  btn.setAttribute('aria-expanded', String(willOpen));
+  target.classList.toggle('open', willOpen);
+  target.toggleAttribute('inert', !willOpen);
+});
+window.addEventListener('resize', () => TIPS.forEach(t => { if (t.tip.classList.contains('open')) placeTip(t); }));
+document.querySelectorAll('.more').forEach(m => m.setAttribute('inert', ''));
+
+/* ════════ 四层剖面数据 ════════ */
+const LAYERS = [
+  {
+    tag:'第 1 层', name:'海面以上', depth:'海拔 0 米以上', art:'sky', idx:0,
+    bg:'assets/turbines.jpg',
+    tint:'linear-gradient(180deg,rgba(20,120,190,.32) 0%,rgba(20,120,190,.04) 55%,rgba(12,92,150,.40) 100%)',
+    thumb:'assets/turbines.jpg',
+    cap:'后湖海上风电场风机群远景。<span class="src on-dark">图：南方+（勒门Ⅰ风电场，2025 年 9 月）</span>',
+    body:'这里立着 50 万千瓦风电场的 <b>91 台风机</b>，2021 年 11 月全部并网，年上网电量 <b>14.89 亿千瓦时</b>。"两赚"里的"发电"，说的就是这些风机。',
+    body2:'平台自己那套 50 千瓦风机、18 千瓦光伏、400 千瓦时储能，是另一回事——<b>只供平台自用，不向电网送电</b>，不进"两赚"的账。',
+    miniText:'水面以上。风机叶片、平台上部组块、光伏板都在这里。',
+    metrics:[
+      {label:'风机数量',val:'91 台',pct:100,sub:'单机 5.5 兆瓦，2021 年 11 月全部并网'},
+      {label:'年上网电量',val:'14.89 亿 kWh',pct:100,sub:'整个后湖风电场的发电量'},
+      {label:'平台自备绿电',val:'468 kW',pct:12,sub:'50 kW 风机 + 18 kW 光伏 + 400 kWh 储能，100% 自用不并网'}
+    ],
+    gal:[
+      {src:'assets/solar.jpg',alt:'平台顶部光伏板阵列',cap:'平台顶部光伏板阵列',wide:true},
+      {src:'assets/cover.jpg',alt:'伏羲一号航拍',cap:'平台与作业船'},
+      {src:'assets/fx_air.jpg',alt:'伏羲一号与风机群',cap:'风机之间的空出海域'}
+    ],
+    rule:'这一层的权利人：<em>中广核（风电场）</em>',
+    chips:['91 台 5.5 兆瓦风机','年上网 14.89 亿 kWh','平台绿电 100% 自用','50 万千瓦装机']
+  },
+  {
+    tag:'第 2 层', name:'水体层 · 养殖网箱', depth:'水深约 25.7 米', art:'water', idx:1,
+    bg:'assets/waterline.jpg',
+    tint:'linear-gradient(180deg,rgba(14,104,166,.38) 0%,rgba(8,72,124,.56) 100%)',
+    thumb:'assets/fx_top.jpg',
+    cap:'垂直俯拍：左侧平台光伏板阵列，右侧养殖平台，中间是 X 形斜撑，网箱水下轮廓可见。<span class="src on-dark">图：新华社 / 广东省农业农村厅转载</span>',
+    body:'网箱主体长 70 米、宽 35 米，养殖水体 <b>6.3 万立方米</b>。2026 年 7 月 1 日，首批试验养殖的石斑鱼起捕。',
+    body2:'网箱里天然涌入蓝圆鲹、竹荚鱼等野生小鱼群，成了石斑鱼的活饵料，<b>人工饲料投喂量比行业标准低一半</b>。',
+    miniText:'水面到海床之间的水体。网箱、斜撑、养殖鱼群都在这里。',
+    metrics:[
+      {label:'养殖水体',val:'6.3 万 m³',pct:100,sub:'网箱主体 70 × 35 米'},
+      {label:'生长速度',val:'0.15 kg/月',pct:60,sub:'起捕时平均每尾 1.25 公斤'},
+      {label:'人工饲料',val:'比行业标准低一半',pct:50,sub:'野生小鱼群自己涌进网箱，成了活饵料'}
+    ],
+    gal:[
+      {src:'assets/waterline.jpg',alt:'桁架、X 形斜撑、网衣与海水',cap:'水面高度看网衣与桁架',wide:true},
+      {src:'assets/fry.jpg',alt:'投苗特写',cap:'投苗：网衣与桁架'},
+      {src:'assets/my_harvest.jpg',alt:'收鱼现场',cap:'起网分拣'}
+    ],
+    rule:'这一层的权利人：<em>中广核（养殖）</em> —— 与上层同属一家公司，但用海方式不同，所以要分层登记',
+    chips:['70×35 米','6.3 万 m³','0.15 kg/月','成鱼 1.25 kg/尾','陆海接力三段']
+  },
+  {
+    tag:'第 3 层', name:'海床 · 鱼礁与底播', depth:'海床面', art:'seabed', idx:2,
+    bg:'assets/my_top.jpg',
+    tint:'linear-gradient(180deg,rgba(9,70,118,.50) 0%,rgba(6,48,84,.68) 100%)',
+    thumb:'assets/my_top.jpg',
+    cap:'俯拍可见水下黄色导管架：风机和网箱共用同一套结构。<span class="src on-dark">图：南方+（明渔一号）</span>',
+    body:'平台在网箱底部投放贝类苗种，消耗残饵；周边投放人工生态渔礁和珊瑚苗圃，为野生鱼群提供庇护所。',
+    body2:'风机桩基埋入海底后，本身也成了天然的人工鱼礁。残饵和粪便成为贝类和藻类的食物，贝类过滤水质，藻类吸收营养，反过来让水质更清澈。',
+    miniText:'海床面。鱼礁、珊瑚苗圃、底播贝类，以及穿过这一层继续往下的钢桩。',
+    metrics:[
+      {label:'大型底栖动物种类',val:'+128%',pct:64,sub:'分布密度 +156%'},
+      {label:'鱼类数量密度',val:'+195%',pct:98,sub:'重量密度 +24%'},
+      {label:'水体环境',val:'优于一类水质',pct:100,sub:'持续优于国家一类海水水质标准'}
+    ],
+    gal:[
+      {src:'assets/workers.jpg',alt:'工人在桁架上作业',cap:'平台上的日常作业',wide:true},
+      {src:'assets/my_work.jpg',alt:'工人在桁架上作业，旁边是作业母船',cap:'作业母船与工人'},
+      {src:'assets/st_body.jpg',alt:'盛唐一号本体全景',cap:'同类项目的海床基础'}
+    ],
+    rule:'这一层的权利人：<em>尚未单独设权</em> —— 生态效益归整个海域，没有对应的主体',
+    chips:['人工生态渔礁','珊瑚苗圃','底播贝类','底栖动物 +128%','鱼类密度 +195%']
+  },
+  {
+    tag:'第 4 层', name:'底土 · 桩基', depth:'贯入海床以下', art:'soil', idx:3,
+    bg:'assets/fx_front.jpg',
+    tint:'linear-gradient(180deg,rgba(6,46,80,.64) 0%,rgba(4,28,52,.82) 100%)',
+    thumb:'assets/fx_front.jpg',
+    cap:'"伏羲一号"正面：双上部组块结构，两侧是海上风电机组。<span class="src on-dark">图：新华社 邓华摄 / 广东省农业农村厅转载</span>',
+    body:'6 根钢桩打入海底，每根长约 <b>66 米</b>，总重约 1552 吨。斜撑交叉布置，抵抗波浪的水平剪力和弯矩——浪从侧面推过来时，这套交叉结构把力分散到六根桩上。',
+    body2:'这套「6 桩 + 斜撑 + 双上部组块」的桩基桁架结构，设计上可正面抗击 <b>17 级</b>超强台风。导管架连同附属结构约 3000 吨，上建平台约 750 吨。',
+    miniText:'海床以下的底土。钢桩从海床面继续往下贯入，是整座平台真正"抓"住海的地方。',
+    metrics:[
+      {label:'单桩长度',val:'66 米',pct:100,sub:'6 根钢桩，总重约 1552 吨'},
+      {label:'抗台设计值',val:'17 级',pct:85,sub:'可正面抗击超强台风'},
+      {label:'台风「摩羯」实测',val:'完好率 100%',pct:100,sub:'2024 年过境汕尾海域后的检查结果'}
+    ],
+    gal:[
+      {src:'assets/my_water.jpg',alt:'明渔一号水面视角，X 形斜撑与导管架',cap:'X 形斜撑与导管架露出水面',wide:true},
+      {src:'assets/fx_front.jpg',alt:'伏羲一号正面结构',cap:'双上部组块'},
+      {src:'assets/st_body.jpg',alt:'盛唐一号吸力筒基础',cap:'对比：吸力筒基础'}
+    ],
+    rule:'这一层的权利人：<em>与上层同属一个主体</em> —— 但新规要求分层登记，并编制宗海立体空间范围示意图',
+    chips:['6 根 × 66 米','总重 1552 吨','抗 17 级（设计值）','导管架约 3000 吨','上建平台约 750 吨']
+  }
+];
+
+const SOIL_ART = `
+  <svg viewBox="0 0 1000 600" preserveAspectRatio="none" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none">
+    <g stroke="#3C6E96" stroke-width="26" stroke-linecap="round" fill="none" opacity=".55">
+      <path d="M253 0 L240 560"/><path d="M500 0 L500 600"/><path d="M747 0 L760 560"/>
+    </g>
+    <g stroke="#CFE3F3" stroke-width="4" stroke-linecap="round" fill="none" opacity=".45">
+      <path d="M245 0 L232 555"/><path d="M492 0 L492 595"/><path d="M739 0 L752 555"/>
+    </g>
+    <g stroke="#5B8CB4" stroke-width="11" stroke-linecap="round" opacity=".5">
+      <path d="M251 140 L500 340"/><path d="M500 340 L749 140"/>
+      <path d="M251 140 L500 90"/><path d="M500 90 L749 140"/>
+    </g>
+  </svg>`;
+
+/* ════════ 三条波浪边的形状：Catmull-Rom 样条控制点 ════════ */
+const PROFILES = [
+  [[0, -.15], [.28, .55], [.58, -.50], [.86, .35], [1, -.20]],
+  [[0, .45], [.24, -.35], [.52, .40], [.78, -.55], [1, .15]],
+  [[0, -.40], [.20, .30], [.46, -.55], [.72, .50], [1, -.25]]
+];
+
+/* ════════ 四层剖面：上下顺序排布 ════════
+   每一层是一个 .band：上面是 150px 的画面（.vis），下面紧跟自己的展开区（.more）。
+   层与层之间用 48px 的波浪边咬合：下层的 .vis 上沿走曲线，向上盖住上层的底边。
+   展开时只在本层下方长高，把下面的层整体往下推，上下层顺序始终不变。 */
+const OVERLAP = 48;          // 波浪边向上盖住上一层的距离
+const VIS_H = 150;           // 每层可见画面高度
+const AMP = [26, 32, 28];    // 三条波浪边各自的起伏幅度
+
+const stack = document.getElementById('stack');
+const N = LAYERS.length;
+
+const els = LAYERS.map((L, i) => {
+  const band = document.createElement('div');
+  band.className = 'band';
+  band.innerHTML = `
+    <div class="vis" aria-hidden="false">
+      <img class="bg" src="${L.bg}" alt="${L.name}">
+      <div class="tint" style="background:${L.tint}"></div>
+      ${L.art === 'soil' ? SOIL_ART : ''}
+      <div class="shade"></div>
+      <div class="label">${L.tag}<b>${L.name}</b><i>${L.depth}</i></div>
+      <button class="lbtn" aria-expanded="false" aria-label="展开${L.name}">${L.tag}</button>
+    </div>
+    ${i > 0 ? '<svg class="edge" aria-hidden="true"><path class="line" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2" stroke-linecap="round"/><path class="glow" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="6" stroke-linecap="round"/></svg>' : ''}
+    <div class="more" id="layer-${i}" inert><div class="more-in"><div class="lp">${layerHTML(L)}</div></div></div>`;
+  stack.appendChild(band);
+  return { band, vis: band.querySelector('.vis'), btn: band.querySelector('.lbtn'), more: band.querySelector('.more'), edge: band.querySelector('.edge'), data: L };
+});
+
+/* 波浪边：第 i 条边界是第 i+1 层的上沿，坐标相对该层 .vis 自身。
+   y 只在 [OVERLAP - AMP, OVERLAP] 之间摆动 —— 最多向上盖住上一层 AMP，
+   最低也正好落在上一层的底边上，不会露出缝。 */
+function edgeY(i, u) {
+  const n = PROFILES[i].length - 1;
+  const f = Math.min(Math.max(u, 0), 1) * n;
+  const k = Math.min(Math.floor(f), n - 1);
+  const t = f - k, t2 = t * t, t3 = t2 * t;
+  const p0 = PROFILES[i][Math.max(k - 1, 0)], p1 = PROFILES[i][k];
+  const p2 = PROFILES[i][k + 1], p3 = PROFILES[i][Math.min(k + 2, n)];
+  const s = 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t +
+    (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 +
+    (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+  return Math.min(OVERLAP, OVERLAP - AMP[i] * (0.5 - s));
+}
+
+function render() {
+  for (let i = 0; i < N; i++) {
+    const vis = els[i].vis;
+    const W = vis.clientWidth;
+    if (!W) continue;
+    const H = vis.clientHeight;
+    const steps = 120, pts = [];
+    if (i === 0) pts.push([0, -2], [W, -2]);
+    else for (let s = 0; s <= steps; s++) pts.push([(s / steps) * W, edgeY(i - 1, s / steps)]);
+    pts.push([W, H + 2], [0, H + 2]);
+    const cp = 'polygon(' + pts.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',') + ')';
+    vis.style.clipPath = cp;
+    vis.style.webkitClipPath = cp;
+    /* 分界线画在 .vis 外面（.vis 有 clip-path），跟着同一条曲线走 */
+    const edge = els[i].edge;
+    if (edge) {
+      let d = '';
+      for (let s = 0; s <= steps; s++) {
+        const x = (s / steps) * W, y = edgeY(i - 1, s / steps);
+        d += (s ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      edge.setAttribute('width', W);
+      edge.setAttribute('height', OVERLAP + 6);
+      edge.querySelector('.line').setAttribute('d', d);
+      edge.querySelector('.glow').setAttribute('d', d);
+    }
+  }
+}
+
+/* 展开一层：本层下方长出细节，其余层只变暗，位置全部保持原顺序 */
+let open = -1;
+function setOpen(idx) {
+  open = (open === idx) ? -1 : idx;
+  els.forEach((e, i) => {
+    const on = i === open;
+    e.band.classList.toggle('is-on', on);
+    e.band.classList.toggle('is-dim', open !== -1 && !on);
+    e.btn.setAttribute('aria-expanded', String(on));
+    e.more.classList.toggle('open', on);
+    e.more.toggleAttribute('inert', !on);
+  });
+  if (open !== -1) {
+    const v = els[open].vis.getBoundingClientRect();
+    const top = v.top + window.scrollY - 12;
+    if (window.scrollY > top || v.bottom > window.innerHeight) {
+      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+    }
+  }
+}
+els.forEach((e, i) => {
+  e.vis.addEventListener('click', () => setOpen(i));
+});
+
+window.addEventListener('resize', render);
+window.addEventListener('load', render);
+render();
+
+function miniProfile(idx) {
+  const H = 62, W = 26;
+  const seg = [[0, 15, '#9BD0F0'], [15, 16, '#4BA4DC'], [31, 14, '#2A7FB8'], [45, 17, '#175C8C']];
+  const names = ['海面以上', '水体层', '海床', '底土'];
+  let bars = '';
+  seg.forEach((s, i) => {
+    const on = i === idx;
+    bars += `<rect x="0" y="${s[0]}" width="${W}" height="${s[1] - 1}" rx="2" fill="${s[2]}" opacity="${on ? 1 : .3}"/>`;
+    if (on) bars += `<rect x="-3" y="${s[0]}" width="${W + 6}" height="${s[1] - 1}" rx="3" fill="none" stroke="#F5A623" stroke-width="2"/>`;
+  });
+  bars += `<path d="M13 8 L13 ${H}" stroke="#CFE3F3" stroke-width="2.5" opacity=".55" stroke-linecap="round"/>`;
+  return `<svg width="${W + 6}" height="${H}" viewBox="-3 0 ${W + 6} ${H}" aria-label="垂直分层示意：${names[idx]}">${bars}</svg>`;
+}
+
+function layerHTML(L) {
+  const metrics = (L.metrics || []).map(m => `
+    <div class="metric" style="--w:${m.pct}%">
+      <div class="row"><span>${m.label}</span><b>${m.val}</b></div>
+      <div class="track"><div class="fill"></div></div>
+      <div class="sub">${m.sub}</div>
+    </div>`).join('');
+  const gal = (L.gal || []).map(g => `
+    <figure class="${g.wide ? 'wide' : ''}"><img src="${g.src}" alt="${g.alt}"><figcaption>${g.cap}</figcaption></figure>`).join('');
+  /* 配图和层画面用同一张时不重复放，只有换了视角的才单独给一张 */
+  const thumb = (L.thumb && L.thumb !== L.bg)
+    ? `<img class="thumb" src="${L.thumb}" alt="${L.name}" style="width:100%;height:172px;object-fit:cover;border-radius:12px">`
+    : '';
+  return `
+    ${thumb}
+    <div class="cap">${L.cap || ''}</div>
+    <div class="card2"><h6>这一层有什么</h6>${L.body}${L.body2 ? `<br><br>${L.body2}` : ''}</div>
+    <div class="card2"><h6>关键数据</h6>${metrics}</div>
+    <div class="card2"><h6>垂直位置</h6>
+      <div class="mini">${miniProfile(L.idx)}<div class="mt"><b>${L.name}</b>${L.miniText}</div></div>
+    </div>
+    <div class="card2"><h6>相关画面</h6><div class="gal">${gal}</div></div>
+    <div class="rule">${L.rule}</div>
+    <div class="chips">${L.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>`;
+}
+</script>
+</body>
+</html>

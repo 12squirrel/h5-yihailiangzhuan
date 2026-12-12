@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>一海两赚 · 分层剖面原型</title>
+<style>
+  :root { --ink:#0c2b33; --accent:#24B89E; --panel:#ffffff; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { height:100%; overflow:hidden; }
+  body {
+    font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:#0c2b33; color:var(--ink);
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  #stage { position:fixed; inset:0; overflow:hidden; }
+
+  /* 每层都铺满舞台，用 clip-path 当"窗口"裁出自己那一段：
+     坐标天然统一（都是舞台坐标），插画不拉伸，压扁时只是被裁掉 */
+  .layer {
+    position:absolute; left:0; top:0; width:100%; height:100%;
+    overflow:hidden; cursor:pointer; will-change:clip-path;
+  }
+  .layer svg { position:absolute; left:0; top:0; width:100%; height:100%; pointer-events:none; }
+  .layer .shade {
+    position:absolute; inset:0; pointer-events:none; background:rgba(6,28,36,.46);
+    opacity:0; transition:opacity .45s ease;
+  }
+  .layer.is-dim .shade { opacity:1; }
+
+  /* 标签：每层常驻的小标题 */
+  .label {
+    position:absolute; left:22px; pointer-events:none;
+    font-size:12px; letter-spacing:.16em; color:rgba(255,255,255,.92);
+    text-shadow:0 1px 8px rgba(0,0,0,.45);
+    transition:opacity .3s ease;
+  }
+  .label b { display:block; font-size:17px; letter-spacing:.04em; margin-top:3px; font-weight:600; }
+  /* 展开时所有层标都收起，避免和面板文字叠在一起 */
+  body.has-open .label { opacity:0; }
+
+  /* 展开面板：必须放在 layer 之外（layer 有 clip-path，会把面板一起裁掉） */
+  #panelHost {
+    position:fixed; left:0; right:0; bottom:0; z-index:60;
+    padding:20px 16px 24px; pointer-events:none;
+    /* 不用 box-sizing 的默认行为，避免内边距把面板撑出视口 */
+    box-sizing:border-box;
+  }
+  #panelHost .inner {
+    position:relative;
+    /* 宽度用 min() 显式约束：既不超过 560px，也不超出视口减去左右边距 */
+    width:min(560px, calc(100vw - 32px)); box-sizing:border-box;
+    margin:0 auto; background:var(--panel);
+    border-radius:18px; padding:20px 20px 18px;
+    box-shadow:0 18px 40px rgba(4,24,32,.32);
+    overflow-wrap:break-word;
+    transform:translateY(30px); opacity:0;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1), opacity .4s ease;
+  }
+  #panelHost.show .inner { transform:none; opacity:1; pointer-events:auto; }
+
+  .tag {
+    display:inline-block; font-size:12px; letter-spacing:.14em; color:#fff;
+    background:var(--accent); padding:4px 10px; border-radius:999px; margin-bottom:10px;
+  }
+  .closeBtn {
+    position:absolute; top:12px; right:12px; width:30px; height:30px;
+    border:0; border-radius:50%; background:#eef5f4; color:#5d7b83;
+    font-size:18px; line-height:1; cursor:pointer; pointer-events:auto;
+  }
+  .closeBtn:hover { background:#dcebe8; }
+  #panelHost h2 { font-size:21px; line-height:1.3; margin-bottom:5px; }
+  #panelHost .depth { font-size:12px; color:#5d7b83; letter-spacing:.06em; margin-bottom:11px; }
+  #panelHost p { font-size:14.5px; line-height:1.72; color:#27434b; }
+  #panelHost p + p { margin-top:8px; }
+  #panelHost b { color:#0b6d5c; font-weight:600; }
+  #panelHost .note {
+    margin-top:12px; padding-top:10px; border-top:1px dashed #c8dadd;
+    font-size:12.5px; line-height:1.62; color:#7b949b;
+  }
+  #panelHost .chips { display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; }
+  #panelHost .chip { font-size:12.5px; background:#e9f6f3; color:#0b6d5c; padding:5px 10px; border-radius:8px; white-space:nowrap; }
+
+  #hero {
+    position:fixed; left:0; right:0; top:0; z-index:50; padding:16px 22px 46px;
+    pointer-events:none; transition:opacity .4s ease;
+    background:linear-gradient(#0c2b33 10%, rgba(12,43,51,0) 100%);
+  }
+  #hero .kicker { font-size:12px; letter-spacing:.2em; color:#7fd6c4; }
+  #hero h1 { font-size:22px; color:#fff; margin-top:5px; line-height:1.35; }
+  #hero.hide { opacity:0; }
+
+  #ruler { position:fixed; right:9px; top:50%; transform:translateY(-50%); z-index:40; display:flex; flex-direction:column; gap:9px; }
+  #ruler i { width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,.35); transition:all .3s ease; }
+  #ruler i.on { background:var(--accent); height:22px; border-radius:4px; }
+
+  #hint {
+    position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:45;
+    font-size:12.5px; color:rgba(255,255,255,.85); background:rgba(6,28,35,.6);
+    padding:7px 14px; border-radius:999px; transition:opacity .4s ease; white-space:nowrap;
+  }
+  #hint.hide { opacity:0; }
+
+  @media (min-width:820px) {
+    #hero h1 { font-size:30px; } #panelHost h2 { font-size:26px; } #panelHost p { font-size:15.5px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="hero">
+  <div class="kicker">融合新闻 · H5 原型</div>
+  <h1>上面发电，下面养鱼</h1>
+</div>
+
+<div id="stage"></div>
+<div id="panelHost"></div>
+<div id="ruler"></div>
+<div id="hint">点任意一层展开 · 再点收起</div>
+
+<script>
+/* ════════ 数据：全部来自《素材核查表》，口径已标注 ════════ */
+const LAYERS = [
+  {
+    tag:'第 1 层', name:'海面以上', depth:'海拔 0 米以上', art:'sky',
+    body:'这里立着 50 万千瓦风电场的 <b>91 台风机</b>，2021 年 11 月全部并网，年上网电量 <b>14.89 亿千瓦时</b>。',
+    body2:'但平台自己那套绿电——50 千瓦风机、18 千瓦光伏、400 千瓦时储能——<b>只供平台自用，不向电网送电</b>。',
+    note:'所以在这座平台上，发电是成本项，养鱼才是收入项。',
+    chips:['91 台 5.5 兆瓦风机','年上网 14.89 亿 kWh','平台绿电 100% 自用']
+  },
+  {
+    tag:'第 2 层', name:'水体层 · 养殖网箱', depth:'水深约 25.7 米', art:'water',
+    body:'网箱主体长 70 米、宽 35 米，养殖水体 <b>6.3 万立方米</b>。2026 年 7 月 1 日，首批试验养殖的石斑鱼起捕。',
+    body2:'网箱里天然涌入蓝圆鲹、竹荚鱼等野生小鱼群，成了石斑鱼的活饵料，<b>人工饲料投喂量比行业标准低一半</b>。',
+    note:'口径提示：起捕的是「试验养殖」批次，公开报道未披露实际产量。',
+    chips:['70×35 米','6.3 万 m³','0.15 kg/月','成鱼 1.25 kg/尾']
+  },
+  {
+    tag:'第 3 层', name:'海床 · 鱼礁与底播', depth:'海床面', art:'seabed',
+    body:'平台在网箱底部投放贝类苗种，消耗残饵；周边投放人工生态渔礁和珊瑚苗圃，为野生鱼群提供庇护所。',
+    body2:'风机桩基埋入海底后，本身也成了天然的人工鱼礁。',
+    note:'生态数据（底栖动物种类 +128%、鱼类数量密度 +195%）属于整个汕尾风电场海域，不是伏羲一号单独贡献。',
+    chips:['人工生态渔礁','珊瑚苗圃','底播贝类']
+  },
+  {
+    tag:'第 4 层', name:'底土 · 桩基', depth:'贯入海床以下', art:'soil',
+    body:'6 根钢桩打入海底，每根长约 <b>66 米</b>，总重约 1552 吨。斜撑交叉布置，抵抗波浪的水平剪力和弯矩。',
+    body2:'这套「6 桩 + 斜撑 + 双上部组块」的桩基桁架结构，设计上可正面抗击 <b>17 级</b>超强台风。',
+    note:'17 级是设计值。实测依据是 2024 年台风「摩羯」过境汕尾海域后设备完好率 100%——但摩羯是外围环流影响，未正面中心过境。',
+    chips:['6 根 × 66 米','总重 1552 吨','抗 17 级（设计值）']
+  }
+];
+
+/* ════════ 各层插画（内联 SVG，viewBox 1000×600，贴底铺满） ════════ */
+const ART = {
+  sky: `
+    <defs>
+      <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0f3b47"/><stop offset=".55" stop-color="#2f7f86"/>
+        <stop offset="1" stop-color="#8fd3c8"/>
+      </linearGradient>
+    </defs>
+    <rect width="1000" height="600" fill="url(#gSky)"/>
+    <circle cx="820" cy="150" r="44" fill="#ffe9b0" opacity=".85"/>
+    <g fill="#ffffff" opacity=".92">
+      <rect x="180" y="246" width="8" height="150" rx="3"/>
+      <path d="M184 246 L184 160 M184 160 L138 146 M184 160 L230 146 M184 160 L184 112" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <rect x="640" y="252" width="8" height="144" rx="3"/>
+      <path d="M644 252 L644 168 M644 168 L600 154 M644 168 L688 154 M644 168 L644 122" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+    </g>
+    <g>
+      <rect x="300" y="386" width="200" height="16" rx="4" fill="#f4fbfa"/>
+      <rect x="312" y="366" width="52" height="22" rx="3" fill="#dff2ee"/>
+      <rect x="382" y="362" width="58" height="26" rx="3" fill="#dff2ee"/>
+      <rect x="460" y="370" width="34" height="18" rx="3" fill="#bfe6de"/>
+      <path d="M322 366 L348 342 L374 366 Z" fill="#24B89E"/>
+      <path d="M406 362 L434 336 L462 362 Z" fill="#24B89E"/>
+    </g>`,
+
+  water: `
+    <defs>
+      <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2a8f96"/><stop offset=".5" stop-color="#1a6472"/>
+        <stop offset="1" stop-color="#0e4250"/>
+      </linearGradient>
+    </defs>
+    <rect width="1000" height="600" fill="url(#gWater)"/>
+    <g opacity=".22" stroke="#bff0e6" stroke-width="3" fill="none">
+      <path d="M0 90 Q250 60 500 90 T1000 90"/>
+      <path d="M0 190 Q250 160 500 190 T1000 190"/>
+      <path d="M0 300 Q250 270 500 300 T1000 300"/>
+    </g>
+    <g stroke="#e8fbf8" stroke-width="6" fill="none" stroke-linecap="round">
+      <path d="M250 90 L250 470"/><path d="M500 90 L500 470"/><path d="M750 90 L750 470"/>
+      <path d="M250 90 L500 90"/><path d="M500 90 L750 90"/>
+      <path d="M250 470 L500 470"/><path d="M500 470 L750 470"/>
+    </g>
+    <g stroke="#e8fbf8" stroke-width="3" fill="none" opacity=".5">
+      <path d="M250 90 L500 470"/><path d="M500 90 L750 470"/>
+      <path d="M250 470 L500 90"/><path d="M500 470 L750 90"/>
+    </g>
+    <g fill="#ffb86b">
+      <ellipse cx="330" cy="200" rx="26" ry="11"/><path d="M304 200 L290 192 L290 208 Z"/>
+      <ellipse cx="420" cy="270" rx="22" ry="9"/><path d="M398 270 L386 263 L386 277 Z"/>
+      <ellipse cx="590" cy="180" rx="28" ry="12"/><path d="M562 180 L548 172 L548 188 Z"/>
+      <ellipse cx="660" cy="310" rx="24" ry="10"/><path d="M636 310 L623 303 L623 317 Z"/>
+      <ellipse cx="380" cy="370" rx="25" ry="10"/><path d="M355 370 L342 363 L342 377 Z"/>
+      <ellipse cx="560" cy="400" rx="22" ry="9"/><path d="M538 400 L526 393 L526 407 Z"/>
+    </g>
+    <g fill="#9fe3d6" opacity=".8">
+      <ellipse cx="300" cy="290" rx="12" ry="5"/><ellipse cx="470" cy="160" rx="13" ry="5"/>
+      <ellipse cx="620" cy="350" rx="12" ry="5"/><ellipse cx="700" cy="220" rx="11" ry="5"/>
+      <ellipse cx="350" cy="440" rx="12" ry="5"/><ellipse cx="500" cy="310" rx="13" ry="5"/>
+    </g>`,
+
+  seabed: `
+    <defs>
+      <linearGradient id="gBed" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#3d5f5c"/><stop offset="1" stop-color="#243f40"/>
+      </linearGradient>
+    </defs>
+    <rect width="1000" height="600" fill="url(#gBed)"/>
+    <path d="M0 250 Q160 200 330 250 T680 235 T1000 250 V600 H0 Z" fill="#4f7773" opacity=".7"/>
+    <g fill="#6f9a8f">
+      <path d="M150 300 L190 250 L230 300 Z"/><path d="M210 310 L255 262 L300 310 Z"/>
+      <path d="M560 290 L600 242 L640 290 Z"/><path d="M630 305 L668 262 L706 305 Z"/>
+      <path d="M380 330 L415 292 L450 330 Z"/>
+    </g>
+    <g fill="#ff9f8a" opacity=".9">
+      <path d="M800 300 l8 -26 l8 26 z"/><path d="M820 302 l7 -20 l7 20 z"/><path d="M842 300 l8 -28 l8 28 z"/>
+      <path d="M860 304 l6 -18 l6 18 z"/><path d="M785 306 l6 -16 l6 16 z"/>
+    </g>
+    <g fill="#e8d9a8" opacity=".75">
+      <ellipse cx="300" cy="360" rx="10" ry="5"/><ellipse cx="340" cy="372" rx="9" ry="4"/>
+      <ellipse cx="450" cy="365" rx="10" ry="5"/><ellipse cx="500" cy="378" rx="9" ry="4"/>
+      <ellipse cx="700" cy="360" rx="10" ry="5"/><ellipse cx="740" cy="372" rx="9" ry="4"/>
+    </g>`,
+
+  soil: `
+    <defs>
+      <linearGradient id="gSoil" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#2b3a3a"/><stop offset=".6" stop-color="#1c2829"/>
+        <stop offset="1" stop-color="#121a1b"/>
+      </linearGradient>
+    </defs>
+    <rect width="1000" height="600" fill="url(#gSoil)"/>
+    <g fill="#3a4d4c" opacity=".65">
+      <ellipse cx="170" cy="210" rx="70" ry="15"/><ellipse cx="830" cy="300" rx="85" ry="17"/>
+      <ellipse cx="400" cy="450" rx="110" ry="19"/><ellipse cx="760" cy="500" rx="75" ry="15"/>
+    </g>
+    <!-- 钢桩：三根主桩，略带收分，桩身从海床面贯入底土 -->
+    <g stroke="#8a8f86" stroke-width="28" stroke-linecap="round" fill="none">
+      <path d="M253 0 L240 545"/><path d="M500 0 L500 585"/><path d="M747 0 L760 545"/>
+    </g>
+    <g stroke="#c3c8bb" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7">
+      <path d="M245 0 L232 540"/><path d="M492 0 L492 580"/><path d="M739 0 L752 540"/>
+    </g>
+    <!-- 斜撑：X 形交叉连接三根钢桩，抵抗波浪水平剪力 -->
+    <g stroke="#8d938a" stroke-width="12" stroke-linecap="round" opacity=".9">
+      <path d="M251 130 L500 330"/><path d="M500 330 L749 130"/>
+      <path d="M251 130 L500 80"/><path d="M500 80 L749 130"/>
+    </g>
+    <!-- 桩靴 -->
+    <g fill="#5d625b">
+      <circle cx="240" cy="545" r="15"/><circle cx="500" cy="585" r="15"/><circle cx="760" cy="545" r="15"/>
+    </g>`,
+};
+
+/* ════════ 异形边界：Catmull-Rom 平滑的连续剖面 ════════
+   要点：控制点少（4~5 个）、波长长、摆幅大 —— 读起来是"一道海床剖面"，
+   而不是"一条直线上挂几个鼓包"。相邻边界走势呼应，整体像一张连续的地形图。
+   u∈[0,1] 横向位置；v∈[-1,1] 起伏（正值 = 向下凹） */
+const PROFILES = [
+  // 海面线：两道长涌浪，节奏均匀
+  [[0, -.15], [.28, .55], [.58, -.50], [.86, .35], [1, -.20]],
+  // 水体 / 海床：左缓坡、右隆起，承接海面的走势
+  [[0, .45], [.24, -.35], [.52, .40], [.78, -.55], [1, .15]],
+  // 海床 / 底土：一道明显的海沟 + 右侧抬升
+  [[0, -.40], [.20, .30], [.46, -.55], [.72, .50], [1, -.25]]
+];
+// 摆幅保持中等：大了会吃掉层的内容空间，小了又退回"直线挂鼓包"
+const AMP = [38, 52, 44];
+
+function sampleProfile(prof, u) {
+  const n = prof.length - 1;
+  const f = Math.min(Math.max(u, 0), 1) * n;
+  const i = Math.min(Math.floor(f), n - 1);
+  const t = f - i, t2 = t * t, t3 = t2 * t;
+  const p0 = prof[Math.max(i - 1, 0)], p1 = prof[i], p2 = prof[i + 1], p3 = prof[Math.min(i + 2, n)];
+  return 0.5 * ((2 * p1[1]) + (-p0[1] + p2[1]) * t +
+    (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 +
+    (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3);
+}
+function boundaryY(i, u, bounds) { return bounds[i] + AMP[i] * sampleProfile(PROFILES[i], u); }
+
+/* ════════ 构建 DOM ════════ */
+const stage = document.getElementById('stage');
+const ruler  = document.getElementById('ruler');
+const hero   = document.getElementById('hero');
+const hint   = document.getElementById('hint');
+const N = LAYERS.length;
+
+const els = LAYERS.map((L, i) => {
+  const el = document.createElement('div');
+  el.className = 'layer';
+  el.style.zIndex = String(i + 1);
+  el.innerHTML = `
+    <svg viewBox="0 0 1000 600" preserveAspectRatio="none">${ART[L.art]}</svg>
+    <div class="shade"></div>
+    <div class="label">${L.tag}<b>${L.name}</b></div>`;
+  stage.appendChild(el);
+  const dot = document.createElement('i');
+  ruler.appendChild(dot);
+  return { el, dot, data: L };
+});
+
+// 面板独立于 layer 之外，避免被 clip-path 裁掉
+const panelHost = document.getElementById('panelHost');
+function renderPanel(L) {
+  panelHost.innerHTML = `<div class="inner">
+    <button class="closeBtn" aria-label="收起">×</button>
+    <span class="tag">${L.tag}</span>
+    <h2>${L.name}</h2>
+    <div class="depth">${L.depth}</div>
+    <p>${L.body}</p>${L.body2 ? `<p>${L.body2}</p>` : ''}
+    ${L.note ? `<div class="note">${L.note}</div>` : ''}
+    <div class="chips">${L.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+  </div>`;
+}
+
+/* ════════ 权重 → 高度（展开层占大头，其余压扁） ════════ */
+const w = new Array(N).fill(1);
+const target = new Array(N).fill(1);
+let open = -1;
+
+function computeBounds(H) {
+  const sum = w.reduce((a, b) => a + b, 0);
+  const b = []; let acc = 0;
+  for (let i = 0; i < N - 1; i++) { acc += w[i]; b.push(H * acc / sum); }
+  return b;
+}
+
+function polyFor(i, W, H, bounds, wave) {
+  const steps = 120, pts = [];
+  // 上边界：左→右。曲线只属于"下面这一层"，由它盖在上层之上 —— 波形完整露出。
+  if (i === 0) { pts.push([0, -2], [W, -2]); }
+  else {
+    const wob = (i === 1 && wave) ? Math.sin(wave + 0) * 0 : 0;
+    for (let s = 0; s <= steps; s++) {
+      const u = s / steps;
+      pts.push([u * W, boundaryY(i - 1, u, bounds) + wob]);
+    }
+  }
+  // 下边界：右→左。拉平成一条直线，但必须延伸到"下一层曲线的最低点"以下，
+  // 否则曲线下凹的地方会漏出舞台底色（黑缝）。下一层 z-index 更高，
+  // 它的曲线顶边会盖在这条平底线之上 —— 可见轮廓仍然是曲线。
+  if (i === N - 1) { pts.push([W, H + 2], [0, H + 2]); }
+  else { const y = bounds[i] + AMP[i] + 6; pts.push([W, y], [0, y]); }
+  return 'polygon(' + pts.map(p => `${p[0].toFixed(1)}px ${p[1].toFixed(1)}px`).join(',') + ')';
+}
+
+function render(wave) {
+  const W = stage.clientWidth, H = stage.clientHeight;
+  const bounds = computeBounds(H);
+  const sum = w.reduce((a, b) => a + b, 0);
+  let top = 0;
+  for (let i = 0; i < N; i++) {
+    const h = H * w[i] / sum, e = els[i].el;
+    const cp = polyFor(i, W, H, bounds, wave);
+    e.style.clipPath = cp; e.style.webkitClipPath = cp;
+
+    // 插画：从本层上边界（曲线最高点）铺到本层平底线以下，填满整个可见区域。
+    const svg = e.querySelector('svg');
+    const curveTop = (i === 0) ? 0 : (bounds[i - 1] - AMP[i - 1]);
+    const bottomY = (i === N - 1) ? H : (bounds[i] + AMP[i] + 6);
+    const sh = Math.max(bottomY - curveTop, 150);
+    const sw = Math.max(W, sh * 5 / 3);
+    svg.style.top = curveTop + 'px';
+    svg.style.height = sh + 'px';
+    svg.style.width = sw + 'px';
+    svg.style.left = ((W - sw) / 2) + 'px';
+
+    // 小标题放在本层上边界下方一点
+    const ly = (i === 0) ? 96 : (boundaryY(i - 1, 0.12, bounds) + AMP[i - 1] * 0.5 + 14);
+    const lab = e.querySelector('.label');
+    lab.style.top = Math.min(ly, top + h - 52) + 'px';
+
+    top += h;
+  }
+}
+
+/* ════════ 交互 ════════ */
+function setOpen(idx) {
+  open = (open === idx) ? -1 : idx;
+  for (let i = 0; i < N; i++) {
+    // 展开层拿到最大权重，其余压扁
+    target[i] = (open === -1) ? 1 : (i === open ? 3.4 : 0.62);
+    els[i].el.classList.toggle('is-open', i === open);
+    els[i].el.classList.toggle('is-dim', open !== -1 && i !== open);
+    els[i].dot.classList.toggle('on', i === open);
+  }
+  document.body.classList.toggle('has-open', open !== -1);
+  if (open === -1) {
+    panelHost.classList.remove('show');
+  } else {
+    renderPanel(LAYERS[open]);
+    // 等一帧再加 class，保证过渡动画能触发
+    requestAnimationFrame(() => panelHost.classList.add('show'));
+  }
+  hero.classList.toggle('hide', open !== -1);
+  hint.classList.add('hide');
+  kick();
+}
+els.forEach((e, i) => e.el.addEventListener('click', () => setOpen(i)));
+ruler.addEventListener('click', () => setOpen(-1));
+// 点面板里的"收起"按钮才收起，点面板正文不收起（方便选中文字复制）
+panelHost.addEventListener('click', (ev) => {
+  if (ev.target.closest('.closeBtn')) setOpen(-1);
+});
+
+/* ════════ 缓动 + 水面呼吸 ════════ */
+let raf = null, t = 0;
+function frame() {
+  t += 0.012;
+  let moving = false;
+  for (let i = 0; i < N; i++) {
+    const d = target[i] - w[i];
+    if (Math.abs(d) > 0.002) { w[i] += d * 0.14; moving = true; } else w[i] = target[i];
+  }
+  render(t);
+  raf = moving ? requestAnimationFrame(frame) : null;
+}
+function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+window.addEventListener('resize', () => { render(t); kick(); });
+render(0);
+
+// 调试用：URL 加 ?open=N 自动展开第 N 层（1 起算），便于截图检查
+const q = new URLSearchParams(location.search).get('open');
+if (q) setOpen(parseInt(q, 10) - 1);
+setInterval(() => { if (open === -1 && !raf) { t += 0.012; render(t); } }, 50);
+</script>
+</body>
+</html>
